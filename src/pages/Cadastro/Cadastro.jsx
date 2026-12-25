@@ -2,10 +2,9 @@ import React, { useContext, useEffect, useMemo, useState } from "react";
 import { AppContext } from "../../services/hooks/useAppState.jsx";
 import WatchForm from "../../components/WatchForm/WatchForm";
 import Modal from "../../components/Modal/Modal";
-import { useParams } from "react-router-dom";
 
 export default function Cadastro() {
-  const { watches, actions, helpers } = useContext(AppContext);
+  const { watches, actions } = useContext(AppContext);
 
   // Para simplificar: cadastro sem rota de edição.
   // Edição via modal pode ser acionada por página de detalhes (quando implementarmos).

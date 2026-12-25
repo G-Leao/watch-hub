@@ -30,7 +30,7 @@ function isValidImageUrl(url) {
   }
 }
 
-export default function ({
+export default function WatchForm({
   initialValues,
   onSubmit,
   onCancel,

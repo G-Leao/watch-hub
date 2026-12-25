@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AppContext } from "../../services/hooks/useAppState.jsx";
 import WatchCard from "../../components/WatchCard/WatchCard.jsx";
 import WatchImage from "../../components/WatchImage/WatchImage.jsx";
+import Showcase from "../../components/Showcase/Showcase.jsx";
 import { BRANDS, BRAND_GROUPS } from "../../data/brands.js";
 import { COMPLICATION_LABELS } from "../../data/catalog.js";
 import { fmtMoney } from "../../services/watchModel.js";
@@ -21,6 +22,28 @@ export default function Home() {
   const history = useMemo(() => luxo.filter((w) => w.vintage && !w.edition).slice(0, 3), [luxo]);
   const comps = useMemo(() => availableComplications(luxo).filter((c) => !["data", "gmt"].includes(c)), [luxo]);
   const brandsWith = BRANDS.filter((b) => b.group !== "entrada" && brandCount[b.slug] > 0).length;
+  // Vitrine coverflow: seleção curada do catálogo; se alguma ficha sair,
+  // completa com peças de luxo com foto, sem repetir manufatura quando der.
+  const featured = useMemo(() => {
+    const curatedIds = [
+      "patek-nautilus-5711-1a-010",
+      "rolex-daytona-6239-paul-newman",
+      "patek-6300a-010-grandmaster-chime",
+      "ap-royal-oak-5402-jumbo",
+      "rm-027-tourbillon-nadal",
+      "vacheron-57260",
+      "lange-zeitwerk",
+    ];
+    const byId = new Map(luxo.map((w) => [w.id, w]));
+    const picked = curatedIds.map((id) => byId.get(id)).filter(Boolean);
+    if (picked.length >= 5) return picked;
+    const seen = new Set(picked.map((w) => w.id));
+    for (const w of luxo) {
+      if (picked.length >= 7) break;
+      if (!seen.has(w.id) && w.imageUrl) picked.push(w);
+    }
+    return picked;
+  }, [luxo]);
 
   return (
     <>
@@ -52,6 +75,8 @@ export default function Home() {
           </Link>
         )}
       </section>
+
+      {featured.length > 0 && <Showcase watches={featured} />}
 
       {lots.length > 0 && (
         <section className="section" aria-labelledby="leiloes">
