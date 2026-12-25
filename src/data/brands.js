@@ -4,7 +4,7 @@ export const BRAND_GROUPS = {
   maison: "Grandes maisons de luxo",
   independente: "Alta relojoaria independente e produção limitada",
   contemporanea: "Luxo contemporâneo e peças extraordinárias",
-  entrada: "Coleção de entrada (projeto original)",
+  entrada: "Clássicos acessíveis e ícones do dia a dia",
 };
 
 const b = (name, group, country = null) => ({
@@ -62,8 +62,25 @@ export const BRANDS = [
   b("Chopard", "contemporanea", "Suíça"),
   b("IWC Schaffhausen", "contemporanea", "Suíça"),
 
+  b("Omega", "contemporanea", "Suíça"),
+  b("Tudor", "contemporanea", "Suíça"),
+  b("Grand Seiko", "contemporanea", "Japão"),
+  b("Breitling", "contemporanea", "Suíça"),
+  b("Panerai", "contemporanea", "Itália"),
+  b("Hublot", "contemporanea", "Suíça"),
+  b("Bulgari", "contemporanea", "Itália"),
+  b("Glashütte Original", "contemporanea", "Alemanha"),
+  b("TAG Heuer", "contemporanea", "Suíça"),
+
   b("Seiko", "entrada", "Japão"),
   b("Victorinox", "entrada", "Suíça"),
+  b("Longines", "entrada", "Suíça"),
+  b("Nomos Glashütte", "entrada", "Alemanha"),
+  b("Sinn", "entrada", "Alemanha"),
+  b("Oris", "entrada", "Suíça"),
+  b("Hamilton", "entrada", "Estados Unidos"),
+  b("Tissot", "entrada", "Suíça"),
+  b("Casio", "entrada", "Japão"),
 ];
 
 export const brandBySlug = (slug) => BRANDS.find((x) => x.slug === slug) || null;
