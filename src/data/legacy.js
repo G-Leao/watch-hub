@@ -14,7 +14,7 @@ export const LEGACY = [
     "dialColor": "Verde",
     "waterResistance": "200m",
     "imageUrl": "https://corvusbrasil.com/wp-content/uploads/2021/01/219_5372-2000x1333px-s_rectangle-e1592393011614.jpg",
-    "description": "Relógio automático de aventura da linha Prospex, caixa de 39,5mm em aço inoxidável, mostrador verde sunburst e resistência à água de 200m.",
+    "description": "Alpinist da linha Prospex: relógio de campo e aventura com caixa de 39,5mm em aço, mostrador verde sunburst, calibre automático 6R35 e resistência à água de 200m — um dos Seiko mais versáteis para uso diário e trilha.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 5500
@@ -32,7 +32,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "200m",
     "imageUrl": "https://cdn.awsli.com.br/2500x2500/568/568258/produto/114378384/relojoaria_impala_seiko_prospex_srpe93b1_02-sqkx21uet4.png",
-    "description": "Ícone dos relógios de mergulho Seiko, equipado com calibre automático, caixa robusta e resistência à água de 200m.",
+    "description": "Prospex Turtle de 45mm, herdeiro do formato “tartaruga” dos mergulhadores Seiko dos anos 1970: caixa almofada em aço, calibre automático 4R36, mostrador preto e resistência à água de 200m.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 6200
@@ -50,7 +50,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "200m",
     "imageUrl": "https://i0.wp.com/diveintowatches.com/wp-content/uploads/2025/01/Seiko_Prospex_Diver_200M_Slim_Samurai_SRPL13K1_Wrist_ZRH_2025.jpg?resize=1024%2C624&ssl=1",
-    "description": "Modelo esportivo com design angular inspirado em armaduras samurai, movimento automático e excelente legibilidade.",
+    "description": "Prospex Samurai de 43,8mm, reconhecível pela caixa angular inspirada nas armaduras samurai: aço, mostrador preto de alta legibilidade, calibre automático 4R35 e resistência à água de 200m.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 6800
@@ -68,7 +68,7 @@ export const LEGACY = [
     "dialColor": "Azul",
     "waterResistance": "50m",
     "imageUrl": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQx5-oSy42L-X4pXs_G9kOkb98aohLVaDMXK_pjTbTfjNUscU98PIrHCIt7_OPFaZPItiW4E4MdTnYqWNW1p8vgqnj-qGHxPstVHWUliuI2zvihkMVcIiqn",
-    "description": "Relógio elegante da linha Presage, famoso pelo mostrador texturizado inspirado em coquetéis japoneses.",
+    "description": "Presage Cocktail Time de 40,5mm: mostrador azul texturizado inspirado nos coquetéis do bar Star Bar, em Tóquio, caixa em aço, calibre automático 4R35 e resistência à água de 50m.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 7500
@@ -86,7 +86,7 @@ export const LEGACY = [
     "dialColor": "Prata",
     "waterResistance": "100m",
     "imageUrl": "https://www.belmontwatches.com/cdn/shop/files/KingSeikoSPB281.jpg?v=1691600639",
-    "description": "Modelo sofisticado da linha King Seiko, combinando tradição relojoeira japonesa e acabamento refinado.",
+    "description": "King Seiko SPB281 de 37mm: resgate da linha histórica da Seiko, com caixa compacta em aço, mostrador prateado, calibre automático 6R31 e acabamento refinado voltado ao uso clássico.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 9800
@@ -104,7 +104,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "200m",
     "imageUrl": "https://www.relogios.pt/pictures/victorinox-swiss-army-242020-inox-mechanical-17280803.jpg",
-    "description": "Relógio suíço extremamente resistente, desenvolvido para suportar condições extremas sem abrir mão da elegância.",
+    "description": "I.N.O.X. Automatic de 41mm: relógio suíço da Victorinox projetado para testes extremos de resistência, com caixa em aço, mostrador preto, calibre automático Sellita SW200 e resistência à água de 200m.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 7200
@@ -122,7 +122,7 @@ export const LEGACY = [
     "dialColor": "Azul",
     "waterResistance": "200m",
     "imageUrl": "https://diveintowatches.com/wp-content/uploads/2022/10/Victorinox_Journey_1884_Frontal_1_NYC_2022-840x525.jpg",
-    "description": "Modelo premium da Victorinox com design contemporâneo e excelente versatilidade para uso diário.",
+    "description": "Journey 1884 de 43mm: homenagem ao ano de fundação da Victorinox, com caixa em aço, mostrador azul, movimento quartz suíço e resistência à água de 200m, pensado como relógio versátil de uso diário.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 5100
@@ -140,7 +140,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "100m",
     "imageUrl": "https://img.chrono24.com/images/uhren/46549578-v82xvyz6mco49tsjzdcu3a6t-ExtraLarge.jpg",
-    "description": "Cronógrafo esportivo suíço com visual robusto, ideal para quem busca precisão e estilo.",
+    "description": "Maverick Chronograph de 43mm: cronógrafo quartz suíço de visual esportivo e robusto, caixa em aço, mostrador preto e resistência à água de 100m.",
     "complications": [
       "cronografo"
     ],
@@ -160,7 +160,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "100m",
     "imageUrl": "https://cdn.newlooktime.com.br/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/2/4/241926.1-04.jpg",
-    "description": "Inspirado nos relógios militares, combina resistência, legibilidade e visual esportivo.",
+    "description": "FieldForce Sport de 42mm: inspirado nos relógios militares de campo, com caixa em aço com PVD preto, mostrador preto de leitura rápida, quartz suíço e resistência à água de 100m.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 6500
@@ -178,7 +178,7 @@ export const LEGACY = [
     "dialColor": "Prata",
     "waterResistance": "100m",
     "imageUrl": "https://imageengine.victorinox.com/transform/f65ccab7-39f2-4b1a-95d9-4a1b5ff52db3/WAT_241877_FR?io=transform%3Abackground%2Ccolor%3AF0F0F0&io=transform%3Afit%2Cwidth%3A900%2Cheight%3A650&quality=100",
-    "description": "Modelo elegante e compacto da Victorinox, com acabamento refinado e design atemporal.",
+    "description": "Alliance XS de 35mm: modelo compacto e clássico da Victorinox, caixa em aço, mostrador prateado, quartz suíço e resistência à água de 100m — opção discreta para pulsos menores.",
     "complications": [],
     "segment": "entrada",
     "legacyPrice": 4200
@@ -196,7 +196,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "300m",
     "imageUrl": "https://cdn.awsli.com.br/2500x2500/520/520410/produto/249910430/img_3257-cx7zrwzp0t.jpeg",
-    "description": "Um dos relógios mais famosos do mundo, referência entre mergulhadores e colecionadores.",
+    "description": "Submariner Date 126610LN, lançado em 2020: o mergulhador de referência da Rolex, com caixa de 41mm em Oystersteel, mostrador preto, calibre 3235 e resistência à água de 300m.",
     "complications": [
       "data"
     ],
@@ -216,7 +216,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "100m",
     "imageUrl": "https://img.chrono24.com/images/uhren/46268559-n8eer1d445k6oe4spyywpmrk-ExtraLarge.jpg",
-    "description": "Projetado para viajantes, permite acompanhar múltiplos fusos horários simultaneamente.",
+    "description": "GMT-Master II 126710BLNR (“Batman”): relógio de viagem com segundo fuso horário indicado por ponteiro GMT e aro bicolor azul e preto, caixa de 40mm em Oystersteel e calibre 3285.",
     "complications": [
       "gmt",
       "data"
@@ -237,7 +237,7 @@ export const LEGACY = [
     "dialColor": "Wimbledon",
     "waterResistance": "100m",
     "imageUrl": "https://www.everestbands.com/cdn/shop/articles/Rolex-datejust-41-wimbeldon-3_b7a6d4e8-1581-48be-9ab3-825cf184f0dd.jpg?v=1758166319",
-    "description": "Clássico da Rolex, reconhecido pelo design versátil e elegante para qualquer ocasião.",
+    "description": "Datejust 41 referência 126300 com mostrador Wimbledon: o clássico versátil da Rolex, com caixa de 41mm em Oystersteel, data com lente Cyclops e calibre 3235.",
     "complications": [
       "data"
     ],
@@ -257,7 +257,7 @@ export const LEGACY = [
     "dialColor": "Preto",
     "waterResistance": "100m",
     "imageUrl": "https://img.chrono24.com/images/uhren/46090068-glo6jgeksjpow55mu1nhbpyo-ExtraLarge.jpg",
-    "description": "Inspirado nas expedições ao Everest, combina robustez, simplicidade e excelente legibilidade.",
+    "description": "Explorer I referência 224270: herdeiro do relógio ligado às expedições ao Everest, com caixa de 40mm em Oystersteel, mostrador preto de leitura imediata e calibre 3230.",
     "complications": [],
     "segment": "luxo",
     "legacyPrice": 69000

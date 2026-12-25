@@ -24,6 +24,9 @@ const refKeys = CATALOG.filter((w) => w.reference).map((w) => `${w.brandSlug}|${
 ok(new Set(refKeys).size === refKeys.length, "sem duplicidade de marca + referência");
 ok(CATALOG.length >= 120, `acervo expandido (${CATALOG.length} peças)`);
 ok(CATALOG.filter((w) => w.id.startsWith("seed-")).every((w) => w.year === null || w.brand === "Rolex"), "anos fabricados do seed antigo removidos");
+ok(CATALOG.every((w) => w.description && w.description.trim().length >= 60), "toda peça tem descrição completa");
+ok(new Set(CATALOG.map((w) => w.description.trim())).size === CATALOG.length, "descrições únicas, sem texto repetido");
+ok(CATALOG.filter((w) => w.imageUrl).length === 36 && CATALOG.filter((w) => !w.imageUrl).length === 90, `imagens: 36 fotos reais + 90 mostradores ilustrativos (${CATALOG.length} peças)`);
 ok(CATALOG.every((w) => !w.prices.listed || w.prices.listed.unverified === true || w.prices.listed.source), "preço anunciado sempre rotulado");
 
 // --- filtros
@@ -84,6 +87,7 @@ for (const r of routes) {
     if (r === "/") { ok(html.includes("Resultados de leilão") && html.includes("31.000.000"), "home mostra leilões com valor"); ok(!html.includes("undefined") && !html.includes("NaN") && !html.includes("[object"), "home sem undefined/NaN"); }
     if (r === "/detalhes/patek-nautilus-5711-1a-010") ok(html.includes("Indisponível") && html.includes("Preço oficial de varejo"), "detalhes mostra indisponível e tipos de preço");
     if (r === "/") ok(html.includes("Peças em destaque") && html.includes("Entre no acervo"), "home enxuta: destaque primeiro, depois acervo");
+    if (r === "/explorar?comp=tourbillon") { ok(html.includes("Mostrador ilustrativo"), "acervo mostra mostrador ilustrativo nas peças sem foto"); ok(!html.includes("Imagem indisponível"), "sem selo antigo de imagem indisponível"); }
     if (r === "/explorar?q=xyzxyz") ok(html.includes("Nenhuma referência encontrada"), "busca sem resultado mostra estado vazio");
     if (/undefined|NaN|\[object/.test(html.replace(/dataset|undefined-/g, ""))) ok(false, `${r} contém undefined/NaN/[object]`);
   } catch (e) { ok(false, `render ${r}: ${e.message}`); }

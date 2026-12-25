@@ -100,7 +100,7 @@ const LUXO = [
     waterResistance: "100m",
     complications: ["cronografo"],
     description:
-      "Daytona contemporâneo em aço, com cronógrafo e calibre próprio da Rolex.",
+      "Daytona contemporâneo em Oystersteel de 40mm, apresentado em 2023: cronógrafo com calibre próprio 4131, aro Cerachrom e resistência à água de 100m — a geração atual do cronógrafo de corrida da Rolex.",
   }),
   lux("Patek Philippe", {
     id: "patek-6300a-010-grandmaster-chime",
@@ -240,7 +240,7 @@ const LUXO = [
     year: 2010,
     complications: ["tourbillon"],
     description:
-      "Tourbillon desenvolvido com o tenista Rafael Nadal para ser usado em quadra, com foco em leveza e resistência a impacto.",
+      "Tourbillon desenvolvido com Rafael Nadal para ser usado em quadra, com foco em leveza extrema e resistência a impacto — o relógio que inaugurou a parceria entre a Richard Mille e o tenista, em 2010.",
   }),
   lux("Richard Mille", {
     id: "rm-056-sapphire",
@@ -250,7 +250,7 @@ const LUXO = [
     material: "Safira",
     complications: ["tourbillon", "cronografo", "rattrapante"],
     description:
-      "Caixa inteira em safira com tourbillon e cronógrafo rattrapante.",
+      "Caixa inteira usinada em safira transparente, com tourbillon e cronógrafo rattrapante (split-seconds) visíveis de todos os ângulos — demonstração extrema da arquitetura tonneau da Richard Mille.",
   }),
   lux("Richard Mille", {
     id: "rm-011-flyback",
@@ -260,7 +260,7 @@ const LUXO = [
     year: 2007,
     complications: ["cronografo", "flyback", "calendario-anual"],
     description:
-      "Cronógrafo flyback automático com calendário anual, associado ao piloto Felipe Massa.",
+      "Cronógrafo flyback automático com calendário anual e indicador de mês, associado ao piloto Felipe Massa; a caixa tonneau e o mostrador esqueletizado definem a linguagem esportiva da Richard Mille.",
   }),
   lux("Vacheron Constantin", {
     id: "vacheron-57260",
@@ -307,7 +307,7 @@ const LUXO = [
     imageUrl: HorologicalMachine,
     year: 2007,
     description:
-      "Primeira das Horological Machines, os relógios-escultura da MB&F.",
+      "Primeira das Horological Machines da MB&F, apresentada em 2007: dois mostradores de horas e minutos alimentados por um sistema central de engrenagens cônicas, na proposta de relógio-escultura da marca.",
   }),
   lux("MB&F", {
     id: "mbf-lm1",
@@ -315,14 +315,14 @@ const LUXO = [
     imageUrl: LegacyMachine,
     year: 2011,
     description:
-      "Primeira da linha Legacy Machines, que reinterpreta a relojoaria clássica com a linguagem da MB&F.",
+      "Primeira da linha Legacy Machines (2011), que reinterpreta a relojoaria clássica com a linguagem da MB&F: balanço suspenso sobre o mostrador e dois fusos horários independentes.",
   }),
   lux("De Bethune", {
     id: "de-bethune-db28",
     imageUrl: DeBethune,
     model: "DB28",
     description:
-      "Referência da linha DB28 da De Bethune. Ficha técnica pendente de verificação na fonte oficial.",
+      "Linha DB28 da De Bethune, reconhecível pelas alças flutuantes articuladas e pela estética futurista da manufatura independente; esta ficha guarda a referência no acervo enquanto os dados técnicos são confirmados na fonte oficial.",
   }),
   lux("Urwerk", {
     id: "urwerk-ur-100",
@@ -330,7 +330,7 @@ const LUXO = [
     model: "UR-100",
     complications: ["hora-satelital"],
     description:
-      "Referência de exibição satelital das horas, assinatura da Urwerk. Ficha técnica pendente de verificação.",
+      "UR-220 da Urwerk: horas em exibição satelital com a caixa aerodinâmica característica da linha UR-200; ficha técnica detalhada pendente de confirmação na fonte oficial.",
   }),
   lux("Urwerk", {
     id: "urwerk-ur-220",
@@ -346,7 +346,7 @@ const LUXO = [
     imageUrl: Astronomia,
     complications: ["tourbillon"],
     description:
-      "Linha de alta complicação da Jacob & Co. com tourbillon e mecanismos astronômicos. Ficha técnica pendente de verificação.",
+      "Astronomia da Jacob & Co.: alta complicação com tourbillon e elementos astronômicos em movimento sob cúpula de safira, na linguagem teatral da marca; ficha técnica detalhada pendente de confirmação na fonte oficial.",
   }),
   lux("A. Lange & Söhne", {
     id: "lange-zeitwerk",
