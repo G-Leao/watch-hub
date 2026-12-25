@@ -1,6 +1,7 @@
 import { defineWatch } from "./defineWatch.js";
 import { resolveBrand } from "./brands.js";
 import { LEGACY } from "./legacy.js";
+import { EXPANSION } from "./expansion.js";
 import paulNewman from "../assets/imgs/paul-newman.png";
 import CosmographDaytona from "../assets/imgs/rolex-daytona-126500ln.webp";
 import grandmasterChime2019 from "../assets/imgs/patek-grandmaster-chime-2019.jfif";
@@ -363,7 +364,7 @@ const LUXO = [
 ];
 
 // Relógios do projeto original: mantidos, agora com preço rotulado como não verificado.
-const LEGADO = LEGACY.map(({ legacyPrice, ...w }) =>
+const LEGADO = LEGACY.filter((w) => w.id !== "seed-LWH-RO-0015").map(({ legacyPrice, ...w }) =>
   defineWatch({
     ...w,
     sources: ["Dados do projeto original — não verificados"],
@@ -381,4 +382,4 @@ const LEGADO = LEGACY.map(({ legacyPrice, ...w }) =>
   }),
 );
 
-export const CATALOG = [...LUXO, ...LEGADO];
+export const CATALOG = [...LUXO, ...EXPANSION, ...LEGADO];
