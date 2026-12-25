@@ -2,6 +2,7 @@ import { defineWatch } from "./defineWatch.js";
 import { resolveBrand } from "./brands.js";
 import { LEGACY } from "./legacy.js";
 import { EXPANSION } from "./expansion.js";
+import { SPECS } from "./specs.js";
 import paulNewman from "../assets/imgs/paul-newman.png";
 import CosmographDaytona from "../assets/imgs/rolex-daytona-126500ln.webp";
 import grandmasterChime2019 from "../assets/imgs/patek-grandmaster-chime-2019.jfif";
@@ -45,6 +46,13 @@ export const COMPLICATION_LABELS = {
   "forca-constante": "Força constante",
   gmt: "GMT / segundo fuso",
   data: "Data",
+  "fase-lua": "Fase da lua",
+  "dia-da-semana": "Dia da semana",
+  "segundo-fuso": "Segundo fuso independente",
+  "hora-mundial": "Hora mundial",
+  "hora-retrograda": "Hora retrógrada",
+  carrossel: "Carrossel",
+  telurio: "Telúrio",
 };
 
 const SRC = "Curadoria Watch Hub — confirmar na fonte oficial da marca";
@@ -382,4 +390,14 @@ const LEGADO = LEGACY.filter((w) => w.id !== "seed-LWH-RO-0015").map(({ legacyPr
   }),
 );
 
-export const CATALOG = [...LUXO, ...EXPANSION, ...LEGADO];
+// Aplica as fichas técnicas verificadas (specs.js) sobre cada peça,
+// registrando a fonte consultada na própria ficha.
+export const CATALOG = [...LUXO, ...EXPANSION, ...LEGADO].map((w) => {
+  const spec = SPECS[w.id];
+  if (!spec) return w;
+  return {
+    ...w,
+    ...spec.fields,
+    sources: [...new Set([...(w.sources || []), spec.source].filter(Boolean))],
+  };
+});

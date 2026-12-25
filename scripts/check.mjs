@@ -23,10 +23,14 @@ ok(CATALOG.filter((w) => w.id.startsWith("seed-LWH")).length === 14, "14 ids leg
 const refKeys = CATALOG.filter((w) => w.reference).map((w) => `${w.brandSlug}|${w.reference.toLowerCase()}`);
 ok(new Set(refKeys).size === refKeys.length, "sem duplicidade de marca + referência");
 ok(CATALOG.length >= 120, `acervo expandido (${CATALOG.length} peças)`);
-ok(CATALOG.filter((w) => w.id.startsWith("seed-")).every((w) => w.year === null || w.brand === "Rolex"), "anos fabricados do seed antigo removidos");
+ok(CATALOG.filter((w) => w.id.startsWith("seed-")).every((w) => w.year === null || (w.year >= 1900 && w.year <= 2026)), "anos do legado plausíveis ou indisponíveis");
 ok(CATALOG.every((w) => w.description && w.description.trim().length >= 60), "toda peça tem descrição completa");
 ok(new Set(CATALOG.map((w) => w.description.trim())).size === CATALOG.length, "descrições únicas, sem texto repetido");
 ok(CATALOG.filter((w) => w.imageUrl).length === 120 && CATALOG.filter((w) => !w.imageUrl).length === 6, `imagens: 120 fotos oficiais/reais + 6 mostradores ilustrativos (${CATALOG.length} peças)`);
+const coreFields = ["reference", "year", "diameter", "thickness", "material", "braceletMaterial", "dialColor", "movement", "caliber", "powerReserve", "waterResistance"];
+const filledCore = CATALOG.reduce((n, w) => n + coreFields.filter((f) => w[f] !== null && w[f] !== undefined && w[f] !== "").length, 0);
+ok(filledCore >= 1300, `fichas técnicas completas: ${filledCore}/${CATALOG.length * coreFields.length} campos centrais preenchidos`);
+ok(CATALOG.every((w) => w.diameter && w.movement), "toda peça tem diâmetro e movimento");
 ok(CATALOG.every((w) => !w.prices.listed || w.prices.listed.unverified === true || w.prices.listed.source), "preço anunciado sempre rotulado");
 
 // --- filtros
