@@ -2,13 +2,133 @@
 // em lotes por manufatura, sem repetir nenhuma ficha já existente.
 // Regras iguais às do catálogo: campo desconhecido fica fora (vira null e a
 // interface mostra "Indisponível"), sem preços, fonte oficial em cada ficha
-// e mostrador ilustrativo quando não há foto — nunca foto de outro relógio.
+// Foto oficial da manufatura em cada ficha (arquivo local em
+// src/assets/imgs/official/ ou URL oficial quando o CDN da marca bloqueia
+// download); mostrador ilustrativo só onde não há foto oficial recuperável.
 //
 // Formato compacto de cada linha:
 // [marca, modelo, referência, ano, diâmetro, material, movimento,
 //  resistência à água, complicações, segmento, descrição, fonte]
 import { defineWatch } from "./defineWatch.js";
 import { resolveBrand } from "./brands.js";
+
+// Fotos oficiais: arquivos locais (SVG com a foto embutida, pois o conector
+// do GitHub não transporta binários) + URLs oficiais das marcas cujo CDN
+// bloqueia download direto. Crédito e fonte oficial vão em cada ficha.
+const LOCAL_PHOTOS = import.meta.glob("../assets/imgs/official/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const OFFICIAL_REMOTE = {
+  "vacheron-constantin-4520v-210a-b128": "https://www.vacheron-constantin.com/dam/rcq/vac/P6/BC/pb/bL/A0/mZ/Wl/it/OO/8L/mg/P6BCpbbLA0mZWlitOO8Lmg.png.transform.vacdetail.png",
+  "vacheron-constantin-82035-000r-9359": "https://www.vacheron-constantin.com/dam/rcq/vac/14/64/15/2/1464152.png",
+  "breguet-5517ti-y1-tz0": "https://www.breguet.com/sites/default/files/images/5517TIY1TZ0_face_rvb.png?im=Resize,height=1200",
+  "breguet-7057br-r9-9w6": "https://www.breguet.com/sites/default/files/images/7057BR_R9_9W6_face_rvb.png?im=Resize,height=1200",
+  "harry-winston-oceapc42rr001": "https://www.harrywinston.com/-/media/project/harry-winston/corporate/harry-winston-int/timepieces/harry-winston-the-ocean-collection/ocean-biretrograde-perpetual-calendar-automatic-42mm/ocean_biretrograde_calendar_automatic_42mm-18k_rose_gold-automatic-oceapc42rr001-pi1.png?rev=1caa5ebd24a7436698ef8259bab0bf4a",
+  "zenith-03-3200-3600-34-c869": "https://images.zenith-watches.com/asset/b3716285-d4ef-4b1f-94d7-ea2ea486b148/Digital-RGB/1-SOLDAT-2_Chronomaster-Original_03-3200-3600-34-C869_4x5.png?im=Resize=1200",
+  "omega-210-30-42-20-03-001": "https://www.omegawatches.com/media/catalog/product/o/m/omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422003001-portrait-3-2b51a5.png",
+  "omega-310-30-42-50-01-002": "https://www.omegawatches.com/media/catalog/product/o/m/omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002-head-watch-1ffe5c.png?w=600",
+  "tag-heuer-cbl2111-fc6453": "https://www.tagheuer.com/on/demandware.static/-/Sites-tagheuer-master/default/dw83ce952b/TAG_Heuer_Monaco/CBL2111.FC6453/CBL2111.FC6453_Soldier.png?impolicy=TrimRatioResize&width=752&ratioHeight=5&ratioWidth=4&expansion=true",
+  "tag-heuer-cbs2210-ba0048": "https://www.tagheuer.com/on/demandware.static/-/Sites-tagheuer-master/default/dwe40262ef/TAG_Heuer_Carrera/CBS2210.BA0048/CBS2210.BA0048_Soldier.png",
+  "panerai-pam03312": "https://www.panerai.com/content/dam/rcq/pan/a_/93/T5/-W/R-/GO/by/zl/Pl/tf/7A/a_93T5-WR-GObyzlPltf7A.png.transform.strip_component_bg_image_320_2x.png",
+  "hublot-542-nx-1171-rx": "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2020-06/Classic-Fusion-Titanium-on-Rubber-42-mm_0.png?itok=AhYROabB",
+  "hublot-441-nx-1171-rx-1104": "https://www.hublot.com/sites/default/files/styles/boutique_hero_image_mobile/public/2021-06/Big-Bang-Unico-Titanium-Diamonds-42-mm-soldier-shot.png?itok=obF0kbcZ",
+  "longines-l3-812-4-93-6": "https://api.ecom.longines.com/media/catalog/product/l/o/longines-spirit-zulu-time-l3-812-4-93-6-detailed-view-2000x2000-1-efbd0b.jpg?w=1024",
+  "longines-l3-781-4-56-6": "https://api.ecom.longines.com/media/catalog/product/h/y/hydroconquest-l3-781-4-56-6-detailed-view-2000x2000-1-013b35.jpg?w=1024",
+  "sinn-556-0101": "https://www.sinn.de/out/pictures/generated/product/1/1170_1810_100/556.0101_385_20_mit_band.png",
+  "hamilton-h69439931": "https://www.hamiltonwatch.com/media/catalog/product/h/6/h69439931.png",
+  "casio-ga-2100-1a1": "https://www.casio.com/content/dam/casio/product-info/locales/my/en/timepiece/product/watch/G/GA/GA2/GA-2100-1A1/assets/GA-2100-1A1_Seq01.png.transform/main-visual-sp/image.png",
+  "casio-dw-5600e-1v": "https://www.casio.com/content/dam/casio/product-info/locales/my/en/timepiece/product/watch/D/DW/DW5/DW-5600E-1V/assets/DW-5600E-1V_01.png.transform/main-visual-sp/image.png"
+};
+const OFFICIAL_PAGES = {
+  "rolex-228238": "https://www.rolex.com/en-gr/watches/day-date/m228238-0004",
+  "rolex-126600": "https://www.rolex.com/watches/sea-dweller/m126600-0002",
+  "rolex-336934": "https://www.rolex.com/watches/sky-dweller/m336934-0004",
+  "patek-philippe-6119r-001": "https://www.patek.com/en/collection/calatrava/6119R-001",
+  "patek-philippe-5270p-016": "https://www.patek.com/collection/grand-complications/5270p-016",
+  "audemars-piguet-15510st-oo-1320st-10": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.10",
+  "audemars-piguet-26240st-oo-1320st-08": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/26240ST.OO.1320ST.08",
+  "audemars-piguet-26238st-oo-a340ca-01": "https://www.audemarspiguet.com/en/watch-collection/royal-oak-offshore/26238ST.OO.A340CA.01",
+  "vacheron-constantin-4520v-210a-b128": "https://www.vacheron-constantin.com/fr/en/collections/overseas/4520v-210a-b128.html",
+  "vacheron-constantin-82035-000r-9359": "https://www.vacheron-constantin.com/",
+  "a-lange-e-sohne-191-032": "https://www.alange-soehne.com/us-en/timepieces/lange-1/lange-1/lange-1-in-750-pink-gold-191-032",
+  "a-lange-e-sohne-405-035": "https://www.alange-soehne.com/eu-en/timepieces/saxonia/datograph-updown/datograph-updown-in-950-platinum-405-035",
+  "a-lange-e-sohne-363-179": "https://www.alange-soehne.com/us-en/timepieces/odysseus/odysseus/odysseus-in-stainless-steel-363-179",
+  "breguet-5517ti-y1-tz0": "https://www.breguet.com/en/watches/marine/marine-5517/5517tiy1tz0",
+  "breguet-7057br-r9-9w6": "https://www.breguet.com/fr/montres/tradition/tradition-7057/7057brr99w6",
+  "jaeger-lecoultre-q7168420": "https://www.jaeger-lecoultre.com/eu-pt/watches/reverso/reverso-tribute/reverso-tribute-monoface-stainless-steel-q7168420",
+  "jaeger-lecoultre-q1368430": "https://www.jaeger-lecoultre.com/mx-es/watches/master-ultra-thin/master-ultra-thin-moon-stainless-steel-q1368430",
+  "blancpain-5015-12b30-b52a": "https://www.blancpain.com/en-us/fifty-fathoms/fifty-fathoms-automatique-5015-12b30-b52a",
+  "blancpain-5000-0153-01s": "https://www.blancpain.com/en/fifty-fathoms/bathyscaphe-5000-0153-01s",
+  "girard-perregaux-81010-11-431-11a": "https://www.girard-perregaux.com/watches/laureato/81010-11-431-11a",
+  "girard-perregaux-99295-21-000-ba6a": "https://www.girard-perregaux.com/es-es/watches/grand-complications/99295-21-000-ba6a",
+  "piaget-g0a46503": "https://www.piaget.com/watches/altiplano/cobalt-ultra-thin-mechanical-watch-g0a46503",
+  "piaget-g0a41003": "https://www.piaget.com/us-en/watches/piaget-polo/steel-automatic-watch-g0a41003",
+  "cartier-wsta0108": "https://www.cartier.com/fr-fr/watches/collections/tank/montre-tank-must-de-cartier-CRWSTA0108",
+  "cartier-wsbb0049": "https://www.cartier.com/en-hk/watches/collections/ballon-de-cartier/ballon-bleu-de-cartier-watch-CRWSBB0049",
+  "richard-mille-rm-72-01": "https://www.richardmille.com/collections/rm-72-01-automatic-flyback-chronograph",
+  "richard-mille-rm-30-01": "http://richardmille.com/es/colecciones/rm-30-01-declutchable-rotor",
+  "f-p-journe-co": "https://www.fpjourne.com/fr/collections/collection-classique/chronometre-optimum",
+  "f-p-journe-gs": "https://www.fpjourne.com/collections/souveraine-collection/retrospective-sonnerie-souveraine-souveraine",
+  "greubel-forsey-hand-made-1": "https://greubelforsey.com/en/collections/hand-made/hand-made-1",
+  "greubel-forsey-gmt-quadruple-tourbillon": "https://greubelforsey.com/en/history/gmt-quadruple-tourbillon",
+  "mbef-legacy-machine-perpetual": "https://www.mbandf.com/machines/mbf-machines/legacy-machines/lm-perpetual",
+  "mbef-horological-machine-n-9-flow": "https://www.mbandf.com/machines/mbf-machines/horological-machines/hm9",
+  "de-bethune-db25-starry-varius": "https://www.debethune.ch/collections/db25/starry-varius-db25vtis3/",
+  "de-bethune-db29-maxichrono-tourbillon": "https://www.debethune.ch/collections/db29/maxichrono-tourbillon-db29rs1/",
+  "urwerk-ur-105": "https://urwerk.com/collections/historical-pieces/ur-105",
+  "urwerk-ur-210": "https://urwerk.com/collections/historical-pieces/ur-210",
+  "philippe-dufour-simplicity": "https://philippedufour.ch/en/mes-creations/",
+  "laurent-ferrier-lcf001-02-j1-e10": "https://laurentferrier.ch/collections/tourbillon/products/classic-tourbillon-white-enamel-grand-feu",
+  "laurent-ferrier-classic-origin": "https://laurentferrier.ch/collections/origin/products/classic-origin-white",
+  "romain-gauthier-mon00103": "https://romaingauthier.com/en/timepieces/logical-one/logical-logical-one-platinum---black-enamel-dial/",
+  "romain-gauthier-insight-micro-rotor": "https://romaingauthier.com/en/timepieces/insight/insight-inisght-micro-rotor-white-gold---blue-enamel-dial/",
+  "h-moser-e-cie-6907-1200": "https://archive.h-moser.com/product/streamliner-flyback-chronograph-6907-1200/",
+  "h-moser-e-cie-1800-0204": "https://h-moser.com/fr/endeavour/endeavour-perpetual-calendar-funky-blue-fume-1800-0204",
+  "roger-dubuis-rddbex0820": "https://www.rogerdubuis.com/fr-fr/watches/excalibur/double-tourbillon-black-ceramic-45mm-rddbex0820",
+  "hyt-h02698-a": "https://www.hytwatches.com/en/hastroid/green_nebula/index.html",
+  "rexhep-rexhepi-akrivia-rrcc01": "https://www.rexheprexhepi.com/collections/chronometre-contemporain-platine",
+  "vianney-halter-antiqua": "https://www.vianney-halter.com/the-watches/",
+  "daniel-roth-dr0011yg-01": "https://www.danielroth.com/",
+  "jacob-e-co-ex113-20-ab-aa-a": "https://jacobandco.com/timepieces/epic-x-skeleton",
+  "harry-winston-oceapc42rr001": "https://www.harrywinston.com/en/products/harry-winston-the-ocean-collection/ocean-biretrograde-perpetual-calendar-automatic-42mm-r1/brown-alligator-leather-oceapc42rr001",
+  "franck-muller-8880-ch-black-badge-bl": "https://www.franckmuller.com/news/crazy-hours-limited-edition",
+  "ulysse-nardin-2303-270-03": "https://www.ulysse-nardin.com/watches/freak/2303-270-03",
+  "louis-moinet-lm-84-20-31": "https://louismoinet.com/watches/memoris-spirit-lm-84-20-31/",
+  "bovet-r220001": "https://www.bovet.com/collections/dimier/recital22/",
+  "arnold-e-son-1wtbs-f01a-c1242s": "https://www.arnoldandson.com/collections/globetrotter/globetrotter-42-steel-1wtbs-f01a-c1242s/",
+  "zenith-03-3200-3600-34-c869": "https://www.zenith-watches.com/en_cn/product/chronomaster-original-03-3200-3600-34-c869",
+  "chopard-298600-3014": "https://www.chopard.com/en-intl/watch/298600-3014.html",
+  "iwc-schaffhausen-iw371624": "https://www.iwc.com/us-en/watches/portugieser/iw371624-portugieser-chronograph",
+  "omega-210-30-42-20-03-001": "https://www.omegawatches.com/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21030422003001",
+  "omega-310-30-42-50-01-002": "https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002",
+  "tudor-79030n": "https://media.tudorwatch.com/image/upload/fl_attachment/v1/tudorwatch/pressroom/products/black-bay-58/pdf/bw18-tudor-black-bay-fifty-eight-en.pdf",
+  "tudor-25717n": "https://www.tudorwatch.com/pt/watches/pelagos-fxd/m25717n-0001",
+  "grand-seiko-sbga211": "https://www.grand-seiko.com/global-en/collections/sbga211g",
+  "grand-seiko-slgh005": "https://www.grand-seiko.com/ch-de/collections/slgh005g",
+  "breitling-ab0138241l1a1": "https://www.breitling.com/no-en/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138241L1A1/",
+  "breitling-a17376211l2s2": "https://www.breitling.com/hn-es/watches/superocean/superocean-automatic-44-my22/A17376211L2S2/",
+  "tag-heuer-cbl2111-fc6453": "https://www.tagheuer.com/lu/fr/montres/collections/tag-heuer-monaco/39-mm-th20-00/CBL2111.FC6453.html",
+  "tag-heuer-cbs2210-ba0048": "https://www.tagheuer.com/br/pt/rel%C3%B3gios/colec%C3%B5es/tag-heuer-carrera/39-mm-th20-00/CBS2210.BA0048.html",
+  "panerai-pam03312": "https://www.panerai.com/en/collections/watch-collection/luminor/pam03312-luminor-marina.html",
+  "hublot-542-nx-1171-rx": "https://www.hublot.com/en-ru/watches/classic-fusion/classic-fusion-titanium-rubber-42-mm",
+  "hublot-441-nx-1171-rx-1104": "https://www.hublot.com/en-jp/watches/big-bang/big-bang-unico-titanium-diamonds-42-mm",
+  "bulgari-102713": "https://www.bulgari.com/en-jo/102713.html",
+  "glashutte-original-1-90-02-42-32-61": "https://www.glashuette-original.com/de/uhren/pano/panomaticlunar-1-90-02-42-32-61",
+  "longines-l3-812-4-93-6": "https://www.longines.com/gr/p/watch-longines-spirit-zulu-time-l3-812-4-93-6",
+  "longines-l3-781-4-56-6": "https://www.longines.com/pt/p/watch-hydroconquest-l3-781-4-56-6",
+  "nomos-glashutte-164": "https://nomos-glashuette.com/en/tangente/tangente-38-164",
+  "sinn-556-0101": "https://www.sinn.de/en/watches/556-i-m.html",
+  "oris-01-733-7730-4157-07-8-24-05peb": "https://www.oris.ch/en-CA/product/watch/aquis/aquis-date/01-733-7730-4157-07-8-24-05PEB",
+  "hamilton-h69439931": "https://www.hamiltonwatch.com/en-au/h69439931-khaki-field-mechanical.html",
+  "tissot-t137-407-11-051-00": "https://www.tissotwatches.com/en-us/T1374071105100.html",
+  "casio-ga-2100-1a1": "https://www.casio.com/my/watches/gshock/product.GA-2100-1A1",
+  "casio-dw-5600e-1v": "https://www.casio.com/my/watches/gshock/product.DW-5600E-1V",
+  "seiko-srpd55": "https://www.seikowatches.com/us-en/products/5sports/srpd55",
+  "seiko-ssc813": "https://www.seikowatches.com/middleeast-en/products/prospex/ssc813"
+};
+const localPhoto = (id) => LOCAL_PHOTOS[`../assets/imgs/official/${id}.svg`] || null;
 
 const ROWS = [
   // Grandes maisons
@@ -120,8 +240,10 @@ const slugify = (s) =>
 export const EXPANSION = ROWS.map(
   ([brandName, model, reference, year, diameter, material, movement, waterResistance, complications, segment, description, source]) => {
     const brand = resolveBrand(brandName);
+    const id = `${brand.slug}-${slugify(reference || model)}`;
+    const imageUrl = localPhoto(id) || OFFICIAL_REMOTE[id] || null;
     return defineWatch({
-      id: `${brand.slug}-${slugify(reference || model)}`,
+      id,
       brand: brand.name,
       brandSlug: brand.slug,
       model,
@@ -134,7 +256,9 @@ export const EXPANSION = ROWS.map(
       complications,
       segment,
       description,
-      sources: [source],
+      imageUrl,
+      imageCredit: imageUrl ? `Foto oficial ${brand.name}` : null,
+      sources: [OFFICIAL_PAGES[id] || source],
     });
   },
 );
