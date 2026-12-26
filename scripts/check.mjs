@@ -18,18 +18,18 @@ const ok = (c, m) => { if (!c) { fail++; console.log("FALHA:", m); } else consol
 const ids = CATALOG.map((w) => w.id);
 ok(new Set(ids).size === ids.length, `ids únicos (${ids.length} peças)`);
 ok(CATALOG.every((w) => w.brandSlug && BRANDS.find((b) => b.slug === w.brandSlug)), "toda peça aponta para marca do registro");
-ok(BRANDS.length === 61, `61 marcas no registro (${BRANDS.length})`);
+ok(BRANDS.length === 65, `65 marcas no registro (${BRANDS.length})`);
 ok(CATALOG.filter((w) => w.id.startsWith("seed-LWH")).length === 14, "14 ids legados preservados (Daytona duplicado removido)");
 const refKeys = CATALOG.filter((w) => w.reference).map((w) => `${w.brandSlug}|${w.reference.toLowerCase()}`);
 ok(new Set(refKeys).size === refKeys.length, "sem duplicidade de marca + referência");
-ok(CATALOG.length === 156, `acervo expandido (${CATALOG.length} peças)`);
+ok(CATALOG.length === 186, `acervo expandido (${CATALOG.length} peças)`);
 ok(CATALOG.filter((w) => w.id.startsWith("seed-")).every((w) => w.year === null || (w.year >= 1900 && w.year <= 2026)), "anos do legado plausíveis ou indisponíveis");
 ok(CATALOG.every((w) => w.description && w.description.trim().length >= 60), "toda peça tem descrição completa");
 ok(new Set(CATALOG.map((w) => w.description.trim())).size === CATALOG.length, "descrições únicas, sem texto repetido");
-ok(CATALOG.filter((w) => w.imageUrl).length === 148 && CATALOG.filter((w) => !w.imageUrl).length === 8, `imagens: 148 fotos oficiais/reais + 8 mostradores ilustrativos (${CATALOG.length} peças)`);
+ok(CATALOG.filter((w) => w.imageUrl).length === 169 && CATALOG.filter((w) => !w.imageUrl).length === 17, `imagens: 169 fotos oficiais/reais + 17 mostradores ilustrativos (${CATALOG.length} peças)`);
 const coreFields = ["reference", "year", "diameter", "thickness", "material", "braceletMaterial", "dialColor", "movement", "caliber", "powerReserve", "waterResistance"];
 const filledCore = CATALOG.reduce((n, w) => n + coreFields.filter((f) => w[f] !== null && w[f] !== undefined && w[f] !== "").length, 0);
-ok(filledCore >= 1600, `fichas técnicas completas: ${filledCore}/${CATALOG.length * coreFields.length} campos centrais preenchidos`);
+ok(filledCore >= 1900, `fichas técnicas completas: ${filledCore}/${CATALOG.length * coreFields.length} campos centrais preenchidos`);
 ok(CATALOG.every((w) => w.diameter && w.movement), "toda peça tem diâmetro e movimento");
 ok(CATALOG.every((w) => !w.prices.listed || w.prices.listed.unverified === true || w.prices.listed.source), "preço anunciado sempre rotulado");
 
@@ -47,7 +47,7 @@ ok(run("q=Söhne").length === 5 && run("q=sohne").length === 5, "busca ignora ac
 ok(run("q=perpetuo").length >= 2, "busca por complicação");
 ok(run("q=oystersteel").length >= 5, "busca por material");
 ok(run("marca=patek-philippe").length === 9 && run("marca=Rolex").length === 12, "filtro por marca (slug e nome antigo)");
-ok(run("segmento=entrada").length === 31, "segmento entrada = 31");
+ok(run("segmento=entrada").length === 41, "segmento entrada = 41");
 ok(run("moeda=CHF&min=20000000").length === 2, "faixa de preço CHF ≥ 20 mi = 2");
 ok(run("moeda=USD&max=1000000").length === 0, "USD ≤ 1 mi = 0 (sem dado inventado)");
 ok(run("moeda=BRL&min=100000").length === 0, "BRL ≥ 100 mil = 0 (Daytona duplicado fora)");
@@ -83,7 +83,7 @@ delete globalThis.localStorage;
 
 // --- render de todas as rotas
 const routes = ["/", "/explorar", "/explorar?comp=tourbillon", "/explorar?q=xyzxyz", "/explorar?moeda=CHF&min=1", "/catalogo", "/marcas", "/marcas/patek-philippe", "/marcas/hyt", "/marcas/nao-existe",
-  "/detalhes/patek-nautilus-5711-1a-010", "/detalhes/rolex-daytona-6239-paul-newman", "/detalhes/seed-LWH-SE-0001", "/detalhes/xxx", "/detalhes/patek-philippe-5712-1a-001", "/comparador", "/favoritos", "/painel", "/cadastro"];
+  "/detalhes/patek-nautilus-5711-1a-010", "/detalhes/rolex-daytona-6239-paul-newman", "/detalhes/seed-LWH-SE-0001", "/detalhes/xxx", "/detalhes/patek-philippe-5164a-001", "/comparador", "/favoritos", "/painel", "/cadastro"];
 for (const r of routes) {
   try {
     const html = renderToString(React.createElement(StaticRouter, { location: r }, React.createElement(App)));
@@ -92,7 +92,7 @@ for (const r of routes) {
     if (r === "/detalhes/patek-nautilus-5711-1a-010") ok(html.includes("Indisponível") && html.includes("Preço oficial de varejo"), "detalhes mostra indisponível e tipos de preço");
     if (r === "/") ok(html.includes("Peças em destaque") && html.includes("Entre no acervo"), "home enxuta: destaque primeiro, depois acervo");
     if (r === "/explorar?comp=tourbillon") { ok(!html.includes("Imagem indisponível"), "sem selo antigo de imagem indisponível"); }
-    if (r === "/detalhes/patek-philippe-5712-1a-001") ok(html.includes("Mostrador ilustrativo"), "peça sem foto oficial mostra mostrador ilustrativo");
+    if (r === "/detalhes/patek-philippe-5164a-001") ok(html.includes("Mostrador ilustrativo"), "peça sem foto oficial mostra mostrador ilustrativo");
     if (r === "/explorar?q=xyzxyz") ok(html.includes("Nenhuma referência encontrada"), "busca sem resultado mostra estado vazio");
     if (/undefined|NaN|\[object/.test(html.replace(/dataset|undefined-/g, ""))) ok(false, `${r} contém undefined/NaN/[object]`);
   } catch (e) { ok(false, `render ${r}: ${e.message}`); }

@@ -86,6 +86,10 @@ export const BRANDS = [
   b("Rado", "entrada", "Suíça"),
   b("Certina", "entrada", "Suíça"),
   b("Frederique Constant", "entrada", "Suíça"),
+  b("Baume & Mercier", "entrada", "Suíça"),
+  b("Alpina", "entrada", "Suíça"),
+  b("Bell & Ross", "entrada", "França"),
+  b("Maurice Lacroix", "entrada", "Suíça"),
 ];
 
 export const brandBySlug = (slug) => BRANDS.find((x) => x.slug === slug) || null;
