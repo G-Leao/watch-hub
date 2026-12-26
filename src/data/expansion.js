@@ -39,7 +39,9 @@ const OFFICIAL_REMOTE = {
   "sinn-556-0101": "https://www.sinn.de/out/pictures/generated/product/1/1170_1810_100/556.0101_385_20_mit_band.png",
   "hamilton-h69439931": "https://www.hamiltonwatch.com/media/catalog/product/h/6/h69439931.png",
   "casio-ga-2100-1a1": "https://www.casio.com/content/dam/casio/product-info/locales/my/en/timepiece/product/watch/G/GA/GA2/GA-2100-1A1/assets/GA-2100-1A1_Seq01.png.transform/main-visual-sp/image.png",
-  "casio-dw-5600e-1v": "https://www.casio.com/content/dam/casio/product-info/locales/my/en/timepiece/product/watch/D/DW/DW5/DW-5600E-1V/assets/DW-5600E-1V_01.png.transform/main-visual-sp/image.png"
+  "casio-dw-5600e-1v": "https://www.casio.com/content/dam/casio/product-info/locales/my/en/timepiece/product/watch/D/DW/DW5/DW-5600E-1V/assets/DW-5600E-1V_01.png.transform/main-visual-sp/image.png",
+  "patek-philippe-5712-1a-001": "https://www.patekphilippe.com/sites/default/files/styles/lightbox/public/2021-12/5712_1A_001_R.jpg",
+  "cartier-wssa0018": "https://www.cartier.com/dw/image/v2/BGTJ_PRD/on/demandware.static/-/Sites-cartier-master/default/dwe0571f8e/images/large/dc3bdd3c05f257f5b216fc83a0a73794.png?sw=750&sh=750&sm=fit&sfrm=png",
 };
 const OFFICIAL_PAGES = {
   "rolex-228238": "https://www.rolex.com/en-gr/watches/day-date/m228238-0004",
