@@ -2,6 +2,7 @@ import { defineWatch } from "./defineWatch.js";
 import { resolveBrand } from "./brands.js";
 import { LEGACY } from "./legacy.js";
 import { EXPANSION } from "./expansion.js";
+import { LOTE1 } from "./lote1.js";
 import { SPECS } from "./specs.js";
 import paulNewman from "../assets/imgs/paul-newman.png";
 import CosmographDaytona from "../assets/imgs/rolex-daytona-126500ln.webp";
@@ -392,7 +393,7 @@ const LEGADO = LEGACY.filter((w) => w.id !== "seed-LWH-RO-0015").map(({ legacyPr
 
 // Aplica as fichas técnicas verificadas (specs.js) sobre cada peça,
 // registrando a fonte consultada na própria ficha.
-export const CATALOG = [...LUXO, ...EXPANSION, ...LEGADO].map((w) => {
+export const CATALOG = [...LUXO, ...EXPANSION, ...LOTE1, ...LEGADO].map((w) => {
   const spec = SPECS[w.id];
   if (!spec) return w;
   return {

@@ -81,6 +81,11 @@ export const BRANDS = [
   b("Hamilton", "entrada", "Estados Unidos"),
   b("Tissot", "entrada", "Suíça"),
   b("Casio", "entrada", "Japão"),
+  b("Citizen", "entrada", "Japão"),
+  b("Mido", "entrada", "Suíça"),
+  b("Rado", "entrada", "Suíça"),
+  b("Certina", "entrada", "Suíça"),
+  b("Frederique Constant", "entrada", "Suíça"),
 ];
 
 export const brandBySlug = (slug) => BRANDS.find((x) => x.slug === slug) || null;
