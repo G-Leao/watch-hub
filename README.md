@@ -5,12 +5,9 @@ Catálogo de relógios de luxo, peças raras e referências de colecionador, com
 Acervo atual: **126 referências** de **56 manufaturas**, 120 com foto oficial da marca (crédito e fonte em cada ficha) e fichas técnicas 94% completas nos campos centrais. Evolução em fases: ver [PLANO.md](PLANO.md).
 
 ## Demo
-A publicar na Vercel (o `vercel.json` já traz o rewrite de SPA para as rotas do React Router funcionarem ao abrir/recarregar direto):
+No ar: **[watch-hub-nine.vercel.app](https://watch-hub-nine.vercel.app/)**
 
-1. Em [vercel.com/new](https://vercel.com/new), importar o repositório `G-Leao/watch-hub`.
-2. Framework preset: **Vite** (detectado automaticamente). Build `npm run build`, output `dist` — sem variáveis de ambiente.
-3. Se o nome `watch-hub` estiver ocupado (o subdomínio `watch-hub.vercel.app` já é de outro projeto), escolher um nome livre, ex.: `watchhub-gleao`.
-4. Deploy. Depois, registrar a URL final aqui e no portfólio.
+Sem cadastro e sem backend: o acervo (126 referências, 56 manufaturas, 120 com foto oficial da marca e fichas técnicas 94% completas nos campos centrais) é local e versionado, e favoritos/comparação ficam no LocalStorage do navegador.
 
 ## Princípios de dados
 - **Nada é inventado.** Campo desconhecido é `null` e aparece como “Indisponível”.
