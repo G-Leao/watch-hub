@@ -2,12 +2,12 @@
 
 Catálogo de relógios de luxo, peças raras e referências de colecionador, com comparador, filtros por complicação e lista de desejos. Mantém a identidade original do projeto: React + Vite + React Router, preto e dourado, Cormorant Garamond + Inter, LocalStorage.
 
-Acervo atual: **126 referências** de **56 manufaturas**, 120 com foto oficial da marca (crédito e fonte em cada ficha) e fichas técnicas 94% completas nos campos centrais. Evolução em fases: ver [PLANO.md](PLANO.md).
+Acervo atual: **156 referências** de **61 manufaturas**, 148 com foto oficial da marca (crédito e fonte em cada ficha) e fichas técnicas 94% completas nos campos centrais. Evolução em fases: ver [PLANO.md](PLANO.md).
 
 ## Demo
 No ar: **[watch-hub-nine.vercel.app](https://watch-hub-nine.vercel.app/)**
 
-Sem cadastro e sem backend: o acervo (126 referências, 56 manufaturas, 120 com foto oficial da marca e fichas técnicas 94% completas nos campos centrais) é local e versionado, e favoritos/comparação ficam no LocalStorage do navegador.
+Sem cadastro e sem backend: o acervo (156 referências, 61 manufaturas, 148 com foto oficial da marca e fichas técnicas 94% completas nos campos centrais) é local e versionado, e favoritos/comparação ficam no LocalStorage do navegador.
 
 ## Princípios de dados
 - **Nada é inventado.** Campo desconhecido é `null` e aparece como “Indisponível”.
