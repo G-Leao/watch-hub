@@ -379,7 +379,7 @@ export default function WatchImage({ watch, className = "" }) {
   const name = `${watch.brand} ${watch.model}`;
 
   if (watch.imageUrl && !failed) {
-    return <img className={className || "watchImg"} src={watch.imageUrl} alt={name} loading="lazy" onError={() => setFailed(true)} />;
+    return <img className={className || "watchImg"} src={watch.imageUrl} alt={name} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
   }
 
   return (

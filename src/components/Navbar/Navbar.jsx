@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useId, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { AppContext } from "../../services/hooks/useAppState.jsx";
-import logo from "../../assets/logoWATCH.png";
+import logo from "../../assets/logo.svg";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +16,7 @@ export default function Navbar() {
   return (
     <nav className="navbar" aria-label="Navegação principal">
       <NavLink to="/" className="brandMark">
-        <img className="logo" src={logo} alt="" width="44" height="44" />
+        <img className="logo" src={logo} alt="" width="44" height="44" decoding="async" />
         <span className="brandText">Watch Hub</span>
       </NavLink>
 

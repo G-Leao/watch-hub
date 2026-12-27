@@ -1,11 +1,13 @@
 # ⌚ Watch Hub — alta relojoaria e colecionismo
 
-Catálogo de relógios de luxo, peças raras e referências de colecionador, com comparador, filtros por complicação e lista de desejos. Mantém a identidade original do projeto: React + Vite + React Router, preto e dourado, Cormorant Garamond + Inter, LocalStorage.
+[![Prévia do Watch Hub: 186 referências de 65 manufaturas, 169 fotos oficiais](docs/preview.svg)](https://watch-hub-nine.vercel.app/)
+
+Montei o Watch Hub como um catálogo de relógios de luxo, peças raras e referências de colecionador, com comparador, filtros por complicação e lista de desejos. Mantive a identidade original do projeto: React + Vite + React Router, preto e dourado, Cormorant Garamond + Inter, LocalStorage.
 
 Acervo atual: **186 referências** de **65 manufaturas**, 169 com foto oficial da marca (crédito e fonte em cada ficha) e fichas técnicas 93% completas nos campos centrais. Evolução em fases: ver [PLANO.md](PLANO.md).
 
 ## Demo
-No ar: **[watch-hub-nine.vercel.app](https://watch-hub-nine.vercel.app/)**
+Deixei a demo no ar, sem cadastro: **[watch-hub-nine.vercel.app](https://watch-hub-nine.vercel.app/)**
 
 Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 169 com foto oficial da marca e fichas técnicas 93% completas nos campos centrais) é local e versionado, e favoritos/comparação ficam no LocalStorage do navegador.
 
@@ -20,7 +22,7 @@ Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 169 com 
 |---|---|
 | Home com peça em destaque, resultados de leilão, únicas/limitadas, históricos, manufaturas, complicações | dados do catálogo local |
 | Acervo: busca (marca, modelo, referência, complicação, material, ano), filtros de marca, segmento, complicações, única/limitada, vintage, material, faixa de preço por moeda, ordenação, paginação, filtros na URL | funcional |
-| Manufaturas (`/marcas`, `/marcas/:slug`) com 56 marcas | funcional; marcas sem fichas mostram estado vazio |
+| Manufaturas (`/marcas`, `/marcas/:slug`) com 65 marcas | funcional; marcas sem fichas mostram estado vazio |
 | Detalhes com preços separados, especificações, fontes | funcional |
 | Comparador de até 3 referências, seletor direto, “Indisponível” onde não há dado | funcional |
 | Favoritos / lista de desejos, Painel, Cadastro manual | funcional (LocalStorage) |
