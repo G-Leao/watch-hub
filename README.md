@@ -1,4 +1,4 @@
-# ⌚ Watch Hub — alta relojoaria e colecionismo
+# ⌚ Watch Hub: alta relojoaria e colecionismo
 
 [![Prévia do Watch Hub: 186 referências de 65 manufaturas, 169 fotos oficiais](docs/preview.svg)](https://watch-hub-nine.vercel.app/)
 
