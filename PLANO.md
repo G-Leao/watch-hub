@@ -50,6 +50,18 @@ criada no repositório.
 - Link da demo no portfólio e nos READMEs de perfil.
 - Revisão de peso das imagens e do bundle para a primeira carga no celular.
 
+## Fase 5: busca e filtros do acervo
+
+- Sugestões de marca, modelo e referência enquanto digito na busca.
+- Filtro "somente foto oficial", para separar as peças com foto da
+  manufatura das que usam mostrador ilustrativo rotulado.
+- Filtro por tamanho da caixa em faixas (até 36, 37 a 39, 40 a 42 e
+  43 mm ou mais), pela primeira medida da ficha, e ordenação por menor
+  ou maior caixa. Peça com medidas alternativas documentadas fica fora
+  do filtro de caixa, sem eu escolher uma medida por ela.
+- Chips de filtros ativos acima dos resultados, removíveis um a um,
+  com os filtros continuando na URL para compartilhar a busca.
+
 ## Regras de todas as fases
 
 - Nada inventado: especificação, preço e ano só com fonte registrada.

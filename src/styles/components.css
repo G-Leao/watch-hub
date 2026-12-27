@@ -96,3 +96,9 @@ select.input { appearance: none; padding-right: 36px; background-image: linear-g
   .navCta { margin: 8px 0 0; text-align: center; }
 }
 @media (max-width: 520px) { .watchGrid, .formRow { grid-template-columns: 1fr; } .watchFrame { aspect-ratio: 1; } }
+
+/* Filtros ativos removíveis */
+.activeFilters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 16px; }
+.activeChip { border: 1px solid var(--gold); background: rgba(214, 180, 90, 0.12); color: var(--text); padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+.activeChip:hover { background: rgba(214, 180, 90, 0.22); }
+.activeChip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
