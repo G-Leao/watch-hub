@@ -21,7 +21,7 @@ Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 169 com 
 | Recurso | Situação |
 |---|---|
 | Home com peça em destaque, resultados de leilão, únicas/limitadas, históricos, manufaturas, complicações | dados do catálogo local |
-| Acervo: busca (marca, modelo, referência, complicação, material, ano), filtros de marca, segmento, complicações, única/limitada, vintage, material, faixa de preço por moeda, ordenação, paginação, filtros na URL | funcional |
+| Acervo: busca (marca, modelo, referência, complicação, material, ano), sugestões de marca, modelo e referência na busca, filtros de marca, segmento, complicações, única/limitada, vintage, material, somente foto oficial, tamanho da caixa, faixa de preço por moeda, ordenação (inclusive por caixa), paginação, filtros na URL e chips de filtros ativos removíveis um a um | funcional |
 | Manufaturas (`/marcas`, `/marcas/:slug`) com 65 marcas | funcional; marcas sem fichas mostram estado vazio |
 | Detalhes com preços separados, especificações, fontes | funcional |
 | Comparador de até 3 referências, seletor direto, “Indisponível” onde não há dado | funcional |

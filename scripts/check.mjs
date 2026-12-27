@@ -55,6 +55,15 @@ ok(P("ordem=priceDesc").sort === "destaque", "ordem por preço sem moeda cai par
 const byPrice = F.applyFilters(CATALOG, P("moeda=CHF&ordem=priceDesc&min=0"));
 ok(byPrice[0].id === "patek-6300a-010-grandmaster-chime", "ordenação por preço CHF");
 ok(F.availableComplications(CATALOG).includes("tourbillon"), "complicações disponíveis geradas dos dados");
+ok(run("foto=oficial").length === 169 && run("foto=oficial").every((w) => w.imageUrl), "filtro somente foto oficial = 169");
+const caixaTotal = ["ate36", "37a39", "40a42", "43mais"].reduce((n, k) => n + run(`caixa=${k}`).length, 0);
+ok(caixaTotal > 150 && caixaTotal <= CATALOG.length, `faixas de caixa cobrem ${caixaTotal} peças sem sobreposição`);
+ok(run("caixa=40a42").every((w) => { const s = F.caseSizeMm(w); return s >= 40 && s < 43; }), "faixa de caixa 40 a 42 mm respeitada");
+ok(F.caseSizeMm({ diameter: "34 ou 37mm" }) === null, "medida alternativa fica fora do filtro de caixa");
+const byCase = F.applyFilters(CATALOG, P("ordem=caixaAsc"));
+ok(F.caseSizeMm(byCase[0]) <= 36 && F.caseSizeMm(byCase[0]) <= F.caseSizeMm(byCase[1]), "ordenação por menor caixa");
+const byCaseDesc = F.applyFilters(CATALOG, P("ordem=caixaDesc"));
+ok(F.caseSizeMm(byCaseDesc[0]) >= 90, "ordenação por maior caixa");
 
 // --- preços
 const nautilus = CATALOG.find((w) => w.id === "patek-nautilus-5711-1a-010");
@@ -82,7 +91,7 @@ ok(S.getSelectedComparison().length === 3, "comparação limitada a 3");
 delete globalThis.localStorage;
 
 // --- render de todas as rotas
-const routes = ["/", "/explorar", "/explorar?comp=tourbillon", "/explorar?q=xyzxyz", "/explorar?moeda=CHF&min=1", "/catalogo", "/marcas", "/marcas/patek-philippe", "/marcas/hyt", "/marcas/nao-existe",
+const routes = ["/", "/explorar", "/explorar?comp=tourbillon", "/explorar?q=xyzxyz", "/explorar?moeda=CHF&min=1", "/explorar?foto=oficial&caixa=40a42", "/catalogo", "/marcas", "/marcas/patek-philippe", "/marcas/hyt", "/marcas/nao-existe",
   "/detalhes/patek-nautilus-5711-1a-010", "/detalhes/rolex-daytona-6239-paul-newman", "/detalhes/seed-LWH-SE-0001", "/detalhes/xxx", "/detalhes/patek-philippe-5164a-001", "/comparador", "/favoritos", "/painel", "/cadastro"];
 for (const r of routes) {
   try {
@@ -94,6 +103,7 @@ for (const r of routes) {
     if (r === "/explorar?comp=tourbillon") { ok(!html.includes("Imagem indisponível"), "sem selo antigo de imagem indisponível"); }
     if (r === "/detalhes/patek-philippe-5164a-001") ok(html.includes("Mostrador ilustrativo"), "peça sem foto oficial mostra mostrador ilustrativo");
     if (r === "/explorar?q=xyzxyz") ok(html.includes("Nenhuma referência encontrada"), "busca sem resultado mostra estado vazio");
+    if (r === "/explorar?foto=oficial&caixa=40a42") ok(html.includes("Filtros ativos") && html.includes("Somente foto oficial") && html.includes("Caixa: 40 a 42 mm"), "filtros ativos removíveis aparecem na busca");
     if (/undefined|NaN|\[object/.test(html.replace(/dataset|undefined-/g, ""))) ok(false, `${r} contém undefined/NaN/[object]`);
   } catch (e) { ok(false, `render ${r}: ${e.message}`); }
 }

@@ -6,6 +6,7 @@ import { BRANDS } from "../../data/brands.js";
 import { COMPLICATION_LABELS } from "../../data/catalog.js";
 import {
   CURRENCIES,
+  DIAMETER_RANGES,
   SORTS,
   applyFilters,
   availableComplications,
@@ -45,6 +46,15 @@ export default function Catalogo() {
     () => BRANDS.filter((b) => brandCount[b.slug] > 0),
     [brandCount],
   );
+  const suggestions = useMemo(() => {
+    const values = new Set();
+    watches.forEach((w) => {
+      values.add(w.brand);
+      values.add(`${w.brand} ${w.model}`);
+      if (w.reference) values.add(w.reference);
+    });
+    return [...values].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  }, [watches]);
 
   function update(patch) {
     const next = new URLSearchParams(params);
@@ -71,10 +81,58 @@ export default function Catalogo() {
     f.edition,
     f.vintage,
     f.material,
+    f.photo,
+    f.diameter,
     f.currency,
     f.min !== null,
     f.max !== null,
   ].filter(Boolean).length;
+
+  const activeChips = [];
+  if (f.q) activeChips.push({ key: "q", label: `Busca: ${f.q}`, patch: { q: "" } });
+  if (f.brand)
+    activeChips.push({
+      key: "marca",
+      label: BRANDS.find((b) => b.slug === f.brand)?.name || f.brand,
+      patch: { marca: "" },
+    });
+  if (f.segment)
+    activeChips.push({
+      key: "segmento",
+      label: f.segment === "entrada" ? "Entrada" : "Luxo e colecionismo",
+      patch: { segmento: "" },
+    });
+  f.comps.forEach((c) =>
+    activeChips.push({
+      key: `comp-${c}`,
+      label: COMPLICATION_LABELS[c],
+      patch: { comp: f.comps.filter((x) => x !== c).join(",") },
+    }),
+  );
+  if (f.edition)
+    activeChips.push({
+      key: "edicao",
+      label: f.edition === "unica" ? "Peças únicas" : "Limitadas ou únicas",
+      patch: { edicao: "" },
+    });
+  if (f.vintage)
+    activeChips.push({ key: "vintage", label: "Vintage / histórico", patch: { vintage: "" } });
+  if (f.material)
+    activeChips.push({ key: "material", label: f.material, patch: { material: "" } });
+  if (f.photo)
+    activeChips.push({ key: "foto", label: "Somente foto oficial", patch: { foto: "" } });
+  if (f.diameter)
+    activeChips.push({
+      key: "caixa",
+      label: `Caixa: ${DIAMETER_RANGES[f.diameter].label}`,
+      patch: { caixa: "" },
+    });
+  if (f.currency || f.min !== null || f.max !== null)
+    activeChips.push({
+      key: "preco",
+      label: `Preço em ${f.currency || "moeda escolhida"}`,
+      patch: { moeda: "", min: "", max: "" },
+    });
 
   return (
     <section className="page">
@@ -96,7 +154,14 @@ export default function Catalogo() {
             value={f.q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder="Buscar marca, modelo, referência, complicação, material…"
+            list="busca-sugestoes"
+            autoComplete="off"
           />
+          <datalist id="busca-sugestoes">
+            {suggestions.map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
         </label>
         <div className="filterMenu" ref={menuRef}>
           <button
@@ -240,6 +305,51 @@ export default function Catalogo() {
                 </select>
               </div>
 
+              <div className="filterGroup">
+                <span className="filterTitle">Foto</span>
+                <div className="chips" role="group" aria-label="Foto">
+                  <button
+                    type="button"
+                    className="chip"
+                    aria-pressed={f.photo}
+                    onClick={() => update({ foto: f.photo ? "" : "oficial" })}
+                  >
+                    Somente foto oficial
+                  </button>
+                </div>
+              </div>
+
+              <div className="filterGroup filterWide">
+                <span className="filterTitle">Tamanho da caixa</span>
+                <div className="chips" role="group" aria-label="Tamanho da caixa">
+                  <button
+                    type="button"
+                    className="chip"
+                    aria-pressed={!f.diameter}
+                    onClick={() => update({ caixa: "" })}
+                  >
+                    Qualquer tamanho
+                  </button>
+                  {Object.entries(DIAMETER_RANGES).map(([key, range]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className="chip"
+                      aria-pressed={f.diameter === key}
+                      onClick={() =>
+                        update({ caixa: f.diameter === key ? "" : key })
+                      }
+                    >
+                      {range.label}
+                    </button>
+                  ))}
+                </div>
+                <small className="muted">
+                  Pela primeira medida da ficha. Peça com medidas alternativas
+                  documentadas fica fora deste filtro.
+                </small>
+              </div>
+
               <div className="filterGroup filterWide">
                 <span className="filterTitle">Faixa de preço</span>
                 <div className="priceFilter">
@@ -330,6 +440,30 @@ export default function Catalogo() {
           </select>
         </label>
       </div>
+
+      {activeChips.length > 0 && (
+        <div className="activeFilters" aria-label="Filtros ativos">
+          <span className="muted">Filtros ativos:</span>
+          {activeChips.map((chip) => (
+            <button
+              key={chip.key}
+              type="button"
+              className="activeChip"
+              aria-label={`Remover filtro ${chip.label}`}
+              onClick={() => update(chip.patch)}
+            >
+              {chip.label} <span aria-hidden="true">×</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            className="textLink"
+            onClick={() => setParams({}, { replace: true })}
+          >
+            Limpar tudo
+          </button>
+        </div>
+      )}
 
       {items.length === 0 ? (
         <div className="emptyState">

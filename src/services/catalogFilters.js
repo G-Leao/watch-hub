@@ -9,7 +9,25 @@ export const SORTS = {
   nome: "Marca A–Z",
   priceDesc: "Maior preço (na moeda escolhida)",
   priceAsc: "Menor preço (na moeda escolhida)",
+  caixaAsc: "Menor caixa",
+  caixaDesc: "Maior caixa",
 };
+export const DIAMETER_RANGES = {
+  ate36: { label: "Até 36 mm", min: 0, max: 37 },
+  "37a39": { label: "37 a 39 mm", min: 37, max: 40 },
+  "40a42": { label: "40 a 42 mm", min: 40, max: 43 },
+  "43mais": { label: "43 mm ou mais", min: 43, max: Infinity },
+};
+
+// Primeira medida documentada da caixa, em mm. Ficha com medidas
+// alternativas (por exemplo "34 ou 37mm") fica fora do filtro de caixa,
+// para eu não escolher uma medida pela peça.
+export function caseSizeMm(w) {
+  const text = String(w?.diameter ?? "");
+  if (!text || /\bou\b/i.test(text)) return null;
+  const match = text.replace(",", ".").match(/\d+(?:\.\d+)?/);
+  return match ? Number(match[0]) : null;
+}
 export const CURRENCIES = ["BRL", "CHF", "USD"];
 
 const norm = (s) =>
@@ -35,6 +53,8 @@ export function parseFilters(params) {
     edition: ["qualquer", "unica"].includes(get("edicao")) ? get("edicao") : "",
     vintage: get("vintage") === "1",
     material: get("material"),
+    photo: get("foto") === "oficial",
+    diameter: DIAMETER_RANGES[get("caixa")] ? get("caixa") : "",
     currency,
     min: num("min"),
     max: num("max"),
@@ -58,6 +78,12 @@ export function applyFilters(watches, f) {
     if (f.edition === "unica" && w.edition !== "unica") return false;
     if (f.vintage && !w.vintage) return false;
     if (f.material && w.material !== f.material) return false;
+    if (f.photo && !w.imageUrl) return false;
+    if (f.diameter) {
+      const size = caseSizeMm(w);
+      const range = DIAMETER_RANGES[f.diameter];
+      if (size === null || size < range.min || size >= range.max) return false;
+    }
     if (f.currency && (f.min !== null || f.max !== null)) {
       const v = bestValueIn(w, f.currency);
       if (v === null) return false;
@@ -78,6 +104,8 @@ export function applyFilters(watches, f) {
     nome: (a, b) => `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`, "pt-BR"),
     priceDesc: (a, b) => (bestValueIn(b, f.currency) ?? -1) - (bestValueIn(a, f.currency) ?? -1),
     priceAsc: (a, b) => (bestValueIn(a, f.currency) ?? 1e15) - (bestValueIn(b, f.currency) ?? 1e15),
+    caixaAsc: (a, b) => (caseSizeMm(a) ?? 1e9) - (caseSizeMm(b) ?? 1e9),
+    caixaDesc: (a, b) => (caseSizeMm(b) ?? -1) - (caseSizeMm(a) ?? -1),
   }[f.sort];
   return [...out].sort(cmp); // sort estável: "destaque" mantém a ordem curada
 }
