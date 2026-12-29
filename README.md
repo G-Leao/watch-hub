@@ -5,18 +5,18 @@
 ![React](https://img.shields.io/badge/React-Vite-14100a?style=for-the-badge&logo=react&logoColor=61dafb)
 ![Demo no ar](https://img.shields.io/badge/demo-no%20ar-d4af37?style=for-the-badge)
 ![Acervo](https://img.shields.io/badge/acervo-186%20refer%C3%AAncias-14100a?style=for-the-badge)
-![Fotos oficiais](https://img.shields.io/badge/fotos%20oficiais-169-14100a?style=for-the-badge)
+![Fotos oficiais](https://img.shields.io/badge/fotos%20oficiais-184-14100a?style=for-the-badge)
 
-[![Prévia do Watch Hub: 186 referências de 65 manufaturas, 169 fotos oficiais](docs/preview.svg)](https://watch-hub-nine.vercel.app/)
+[![Prévia do Watch Hub: 186 referências de 65 manufaturas, 184 fotos oficiais](docs/preview.svg)](https://watch-hub-nine.vercel.app/)
 
 Montei o Watch Hub como um catálogo de relógios de luxo, peças raras e referências de colecionador, com comparador, filtros por complicação e lista de desejos. Mantive a identidade original do projeto: React + Vite + React Router, preto e dourado, Cormorant Garamond + Inter, LocalStorage.
 
-Acervo atual: **186 referências** de **65 manufaturas**, 169 com foto oficial da marca (crédito e fonte em cada ficha) e fichas técnicas 93% completas nos campos centrais. Evolução em fases: ver [PLANO.md](PLANO.md).
+Acervo atual: **186 referências** de **65 manufaturas**, 184 com foto oficial da marca (crédito e fonte em cada ficha) e fichas técnicas 93% completas nos campos centrais. Evolução em fases: ver [PLANO.md](PLANO.md).
 
 ## Demo
 Deixei a demo no ar, sem cadastro: **[watch-hub-nine.vercel.app](https://watch-hub-nine.vercel.app/)**
 
-Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 169 com foto oficial da marca e fichas técnicas 93% completas nos campos centrais) é local e versionado, e favoritos/comparação ficam no LocalStorage do navegador.
+Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 184 com foto oficial da marca e fichas técnicas 93% completas nos campos centrais) é local e versionado, e favoritos/comparação ficam no LocalStorage do navegador.
 
 ## Princípios de dados
 - **Nada é inventado.** Campo desconhecido é `null` e aparece como “Indisponível”.
@@ -40,7 +40,7 @@ Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 169 com 
 - **Nova marca:** uma linha em `src/data/brands.js`.
 - **Nova referência:** um bloco `lux("Marca", { ... })` em `src/data/catalog.js`. Preencha só o que for documentado.
 - **Resultado de leilão:** `prices.sold: [{ value, currency, venue, date, note }]`.
-- **Imagem:** `imageUrl` (e `imageCredit`). Sem imagem, o app mostra um mostrador ilustrativo, nunca a foto de outro relógio.
+- **Imagem:** `imageUrl` (e `imageCredit`). Sem imagem, o app mostra só o aviso de sem foto oficial, nunca um relógio desenhado nem a foto de outra referência.
 
 ## O que mudou em relação à versão anterior
 - O seed por `dummyjson.com` foi removido: ele só servia para contar 15 itens. O catálogo agora é local e versionado.

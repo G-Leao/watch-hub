@@ -3,9 +3,8 @@
 // (Citizen, Mido, Rado, Certina e Frederique Constant).
 // Foto oficial da manufatura em cada ficha: arquivo local em
 // src/assets/imgs/official/ quando o download foi possível, URL oficial
-// da marca quando o CDN bloqueia download direto. Duas peças ficaram sem
-// foto oficial recuperável (Vacheron Patrimony 85180/000R-9248 e Cartier
-// Tank Louis WGTA0011) e usam o mostrador ilustrativo rotulado.
+// da marca quando o CDN bloqueia download direto. Todas as 30 peças têm
+// foto oficial da referência exata.
 // Ficha técnica só com dado documentado na referência exata; campo sem
 // confirmação fica null e a interface mostra "Indisponível". Sem preços.
 import { defineWatch } from "./defineWatch.js";
@@ -38,7 +37,9 @@ const OFFICIAL_REMOTE = {
   "frederique-constant-fc-303mc5b6": "https://frederiqueconstant.com/wp-content/uploads/products/fc-303mc5b6_front_web_v1687434988.webp",
   "longines-l2-793-4-78-6": "https://api.ecom.longines.com/media/catalog/product/l/o/longines-master-collection-l2-793-4-78-6-detailed-view-2286x2000-5-1ea309.jpg?w=2560",
   "sinn-104-st-sa-i-a": "https://www.sinn.de/out/pictures/generated/product/11/640_360_100/sinn_104_stsa_i_a_p.png?t=1713878192",
-  "oris-01-403-7776-4065-07-5-19-11": "https://oris.rokka.io/fe_vuepal_crop/variables-w-780-h-439/fa7e8f2c4e53fcc450919d643cad2d92099c9689/01%20403%207776%204065-07%205%2019%2011%20-%20Oris%20Big%20Crown%20Pointer%20Date%20Calibre%20403_HighRes_14151-v1.jpg"
+  "oris-01-403-7776-4065-07-5-19-11": "https://oris.rokka.io/fe_vuepal_crop/variables-w-780-h-439/fa7e8f2c4e53fcc450919d643cad2d92099c9689/01%20403%207776%204065-07%205%2019%2011%20-%20Oris%20Big%20Crown%20Pointer%20Date%20Calibre%20403_HighRes_14151-v1.jpg",
+  "vacheron-constantin-85180-000r-9248": "https://www.vacheron-constantin.cn/dam/rcq/vac/43/16/54/431654.png.transform.vacdetail.png",
+  "cartier-wgta0011": "https://cdn.ocp.richemont.com/api/public/content/default__D2UZ84QEtClQmshUwKHcIH2YwgOlmo7t?v=9a8ce1e2&impolicy=resize&width=750",
 };
 const ROWS = [
   {

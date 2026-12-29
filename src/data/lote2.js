@@ -2,8 +2,7 @@
 // duplicidade com o acervo anterior, incluindo 4 manufaturas novas
 // (Baume & Mercier, Alpina, Bell & Ross e Maurice Lacroix) e reforço nos
 // segmentos de entrada e contemporâneo. Foto oficial da manufatura ligada
-// pela URL oficial da marca em 19 das 30 peças; as demais ficaram sem foto
-// oficial recuperável e usam o mostrador ilustrativo rotulado. Ficha
+// pela URL oficial da marca nas 30 peças. Ficha
 // técnica só com dado documentado na referência exata; campo sem
 // confirmação fica null e a interface mostra "Indisponível". Sem preços.
 import { defineWatch } from "./defineWatch.js";
@@ -28,7 +27,18 @@ const OFFICIAL_REMOTE = {
   "jacob-co-epic-x-sport-electric-blue-ex130-10-aa-aa-a": "https://www.datocms-assets.com/99008/1747326433-ex130-10-aa-aa-a.webp?auto=format&auto=compress&fit=max&w=2400",
   "hyt-t1-titanium-silver-h03205-a": "https://www.hytwatches.com/en/T1/silver/images/HYT_T1_Cobra_Silver_Ultra%20HD.webp",
   "jaeger-lecoultre-polaris-chronograph-q9028651": "https://img.jaeger-lecoultre.com/product-card-3/e243b26b146e259f22ee7fcda5930f12d8337f06.jpg",
-  "arnold-son-luna-magna-steel-turquoise-1lmas-t01a-c1322d": "https://cdn.arnoldandson.com/content/uploads/2025/11/26110940/AS-Luna-Magna-Steel-turquoise-black-alligator_soldier.png"
+  "arnold-son-luna-magna-steel-turquoise-1lmas-t01a-c1322d": "https://cdn.arnoldandson.com/content/uploads/2025/11/26110940/AS-Luna-Magna-Steel-turquoise-black-alligator_soldier.png",
+  "baume-et-mercier-classima-m0a10323": "https://www.baumeetmercier.com/content/dam/rcq/bem/14/10/02/4/1410024.png.transform.bemproditem.png",
+  "bell-ross-br-03-92-black-steel-br0392-blc-st": "https://cdn.shopify.com/s/files/1/0937/4374/3243/files/BR03-92-Steel-2016.png?v=1761060812",
+  "hamilton-khaki-field-auto-h70455533": "https://www.hamiltonwatch.com/media/catalog/product/h/7/h70455533.png",
+  "certina-ds-action-diver-c032-607-11-051-00": "https://www.certina.cn/sites/default/files/styles/nocrop_full_lg/public/maps-medias/DSActionDiver_C032.607.11.051.00_2022.14.06_SM.png?itok=Sx3mqFA6",
+  "omega-seamaster-planet-ocean-600m-215-30-44-21-03-001": "https://www.omegawatches.com/media/catalog/product/o/m/omega-seamaster-planet-ocean-600m-co-axial-master-chronometer-43-5-mm-21530442103001-c5a668.png?w=700",
+  "tag-heuer-carrera-chronograph-cbn2a1a-ba0643": "https://www.tagheuer.com/on/demandware.static/-/Sites-tagheuer-master/default/dwc55549d4/TAG_Heuer_Carrera/CBN2A1A.BA0643/CBN2A1A.BA0643_Soldier.png",
+  "zenith-chronomaster-original-03-3200-3600-69-m3200": "https://images.zenith-watches.com/asset/fb5f3b25-c5cd-46b1-8bf1-f168649d0fc7/Digital-RGB/1-SOLDAT-2_Chronomaster-Original_03-3200-3600-69-M3200_4x5.png?im=Resize=700",
+  "chopard-alpine-eagle-41-298600-3001": "https://objects-prod.cdn.chopard.com/q_auto,f_auto,dpr_auto/e_trim/w_iw,h_ih,c_lpad,g_center/c_pad,ar_1:1,w_1490,e_sharpen:60/ProductsAssets/Web/298600-3001_01.png",
+  "iwc-pilots-watch-mark-xx-iw328201": "https://img.iwc.com/product-card-3/d806b416c49b3c462f82f297de6560d4f28b2881.jpg",
+  "piaget-polo-perpetual-calendar-ultra-thin-g0a48006": "https://img.piaget.com/product-gallery-first-2xl-1/8d54f57cdf87b84857e82eb4a897578186ef4f54.jpg",
+  "roger-dubuis-excalibur-stainless-steel-rddbex0793": "https://img.rogerdubuis.com/open-graph-boxed-image-1/o-dpr-2/8789e440d964021a68444404b445b481ea930e49.jpg",
 };
 
 const ROWS = [

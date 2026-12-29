@@ -4,7 +4,11 @@
 // interface mostra "Indisponível"), sem preços, fonte oficial em cada ficha
 // Foto oficial da manufatura em cada ficha (arquivo local em
 // src/assets/imgs/official/ ou URL oficial quando o CDN da marca bloqueia
-// download); mostrador ilustrativo só onde não há foto oficial recuperável.
+// download). Duas peças seguem sem foto frontal oficial recuperável
+// (Patek Philippe Aquanaut Travel Time 5164A-001, descontinuada e fora do
+// site da marca, e Parmigiani Tonda PF Split-Seconds de platina
+// PFH916-2010001-200182); nelas a interface mostra só o aviso de sem foto,
+// nunca um relógio desenhado nem a foto de outra referência.
 //
 // Formato compacto de cada linha:
 // [marca, modelo, referência, ano, diâmetro, material, movimento,
@@ -42,6 +46,8 @@ const OFFICIAL_REMOTE = {
   "casio-dw-5600e-1v": "https://www.casio.com/content/dam/casio/product-info/locales/my/en/timepiece/product/watch/D/DW/DW5/DW-5600E-1V/assets/DW-5600E-1V_01.png.transform/main-visual-sp/image.png",
   "patek-philippe-5712-1a-001": "https://www.patekphilippe.com/sites/default/files/styles/lightbox/public/2021-12/5712_1A_001_R.jpg",
   "cartier-wssa0018": "https://www.cartier.com/dw/image/v2/BGTJ_PRD/on/demandware.static/-/Sites-cartier-master/default/dwe0571f8e/images/large/dc3bdd3c05f257f5b216fc83a0a73794.png?sw=750&sh=750&sm=fit&sfrm=png",
+  "kari-voutilainen-28sc-sb": "https://www.voutilainen.ch/wp-content/uploads/2026/02/Photos-Montres-Portfolio-Site_28SC-SB.jpg",
+  "vianney-halter-antiqua": "https://web.archive.org/web/20260107010135id_/https://www.vianney-halter.com/wp-content/uploads/2023/10/VH-Antiqua.jpg",
 };
 const OFFICIAL_PAGES = {
   "rolex-228238": "https://www.rolex.com/en-gr/watches/day-date/m228238-0004",
