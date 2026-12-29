@@ -26,7 +26,7 @@ ok(CATALOG.length === 186, `acervo expandido (${CATALOG.length} peças)`);
 ok(CATALOG.filter((w) => w.id.startsWith("seed-")).every((w) => w.year === null || (w.year >= 1900 && w.year <= 2026)), "anos do legado plausíveis ou indisponíveis");
 ok(CATALOG.every((w) => w.description && w.description.trim().length >= 60), "toda peça tem descrição completa");
 ok(new Set(CATALOG.map((w) => w.description.trim())).size === CATALOG.length, "descrições únicas, sem texto repetido");
-ok(CATALOG.filter((w) => w.imageUrl).length === 169 && CATALOG.filter((w) => !w.imageUrl).length === 17, `imagens: 169 fotos oficiais/reais + 17 mostradores ilustrativos (${CATALOG.length} peças)`);
+ok(CATALOG.filter((w) => w.imageUrl).length === 184 && CATALOG.filter((w) => !w.imageUrl).length === 2, `imagens: 184 fotos oficiais + 2 sem foto oficial (${CATALOG.length} peças)`);
 const coreFields = ["reference", "year", "diameter", "thickness", "material", "braceletMaterial", "dialColor", "movement", "caliber", "powerReserve", "waterResistance"];
 const filledCore = CATALOG.reduce((n, w) => n + coreFields.filter((f) => w[f] !== null && w[f] !== undefined && w[f] !== "").length, 0);
 ok(filledCore >= 1900, `fichas técnicas completas: ${filledCore}/${CATALOG.length * coreFields.length} campos centrais preenchidos`);
@@ -55,7 +55,7 @@ ok(P("ordem=priceDesc").sort === "destaque", "ordem por preço sem moeda cai par
 const byPrice = F.applyFilters(CATALOG, P("moeda=CHF&ordem=priceDesc&min=0"));
 ok(byPrice[0].id === "patek-6300a-010-grandmaster-chime", "ordenação por preço CHF");
 ok(F.availableComplications(CATALOG).includes("tourbillon"), "complicações disponíveis geradas dos dados");
-ok(run("foto=oficial").length === 169 && run("foto=oficial").every((w) => w.imageUrl), "filtro somente foto oficial = 169");
+ok(run("foto=oficial").length === 184 && run("foto=oficial").every((w) => w.imageUrl), "filtro somente foto oficial = 184");
 const caixaTotal = ["ate36", "37a39", "40a42", "43mais"].reduce((n, k) => n + run(`caixa=${k}`).length, 0);
 ok(caixaTotal > 150 && caixaTotal <= CATALOG.length, `faixas de caixa cobrem ${caixaTotal} peças sem sobreposição`);
 ok(run("caixa=40a42").every((w) => { const s = F.caseSizeMm(w); return s >= 40 && s < 43; }), "faixa de caixa 40 a 42 mm respeitada");
@@ -101,7 +101,7 @@ for (const r of routes) {
     if (r === "/detalhes/patek-nautilus-5711-1a-010") ok(html.includes("Indisponível") && html.includes("Preço oficial de varejo"), "detalhes mostra indisponível e tipos de preço");
     if (r === "/") ok(html.includes("Peças em destaque") && html.includes("Entre no acervo"), "home enxuta: destaque primeiro, depois acervo");
     if (r === "/explorar?comp=tourbillon") { ok(!html.includes("Imagem indisponível"), "sem selo antigo de imagem indisponível"); }
-    if (r === "/detalhes/patek-philippe-5164a-001") ok(html.includes("Mostrador ilustrativo"), "peça sem foto oficial mostra mostrador ilustrativo");
+    if (r === "/detalhes/patek-philippe-5164a-001") ok(html.includes("Sem foto oficial") && !html.includes("Mostrador ilustrativo"), "peça sem foto oficial mostra só o aviso, sem relógio desenhado");
     if (r === "/explorar?q=xyzxyz") ok(html.includes("Nenhuma referência encontrada"), "busca sem resultado mostra estado vazio");
     if (r === "/explorar?foto=oficial&caixa=40a42") ok(html.includes("Filtros ativos") && html.includes("Somente foto oficial") && html.includes("Caixa: 40 a 42 mm"), "filtros ativos removíveis aparecem na busca");
     if (/undefined|NaN|\[object/.test(html.replace(/dataset|undefined-/g, ""))) ok(false, `${r} contém undefined/NaN/[object]`);
