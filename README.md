@@ -1,4 +1,11 @@
-# ⌚ Watch Hub: alta relojoaria e colecionismo
+# Watch Hub: alta relojoaria e colecionismo
+
+[![Watch Hub, capa animada com mostrador e ponteiros](docs/hero-animado.svg)](https://watch-hub-nine.vercel.app/)
+
+![React](https://img.shields.io/badge/React-Vite-14100a?style=for-the-badge&logo=react&logoColor=61dafb)
+![Demo no ar](https://img.shields.io/badge/demo-no%20ar-d4af37?style=for-the-badge)
+![Acervo](https://img.shields.io/badge/acervo-186%20refer%C3%AAncias-14100a?style=for-the-badge)
+![Fotos oficiais](https://img.shields.io/badge/fotos%20oficiais-169-14100a?style=for-the-badge)
 
 [![Prévia do Watch Hub: 186 referências de 65 manufaturas, 169 fotos oficiais](docs/preview.svg)](https://watch-hub-nine.vercel.app/)
 
@@ -16,6 +23,8 @@ Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 169 com 
 - **Três preços, nunca misturados:** oficial de varejo, anunciado (mercado secundário) e negociado (leilão, com casa, cidade e data).
 - **Sem média de preços** entre moedas/tipos diferentes; o filtro de faixa de preço não converte câmbio.
 - **Curadoria inicial:** confirme cada ficha na fonte oficial antes de uso comercial. Fichas incompletas (De Bethune DB28, Urwerk UR-100/UR-220, Jacob & Co. Astronomia, F.P. Journe Résonance) estão marcadas como pendentes.
+
+![Divisor animado](docs/divisor-animado.svg)
 
 ## Funcionalidades
 | Recurso | Situação |
@@ -42,6 +51,8 @@ Sem cadastro e sem backend: o acervo (186 referências, 65 manufaturas, 169 com 
 - LocalStorage v1 → v2: só os relógios cadastrados pelo usuário são migrados; favoritos e comparação são preservados.
 - Comparador de 2 para 3 referências; tabela por seções em vez de estilos inline.
 - Hooks duplicados (`.js`/`.jsx`) e componentes órfãos removidos.
+
+![Divisor animado](docs/divisor-animado.svg)
 
 ## Rodando
 ```bash
